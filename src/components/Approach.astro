@@ -1,0 +1,15 @@
+---
+import { approach } from '../data/content';
+---
+<section class="marco" id="marco" aria-labelledby="marco-t">
+  <div class="marco__in">
+    <div class="marco__anillos" aria-hidden="true"><i></i><i></i><i></i></div>
+    <h2 class="marco__centro" id="marco-t">Contigo, desde la primera duda</h2>
+    {approach.map((a, i) => (
+      <article class={`carta carta--${'abc'[i]}`}>
+        <h3>{a.title}</h3>
+        <p>{a.text}</p>
+      </article>
+    ))}
+  </div>
+</section>

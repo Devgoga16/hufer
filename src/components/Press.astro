@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+import { press } from '../data/content';
+---
+<section class="medios" id="medios">
+  <div class="medios__in">
+    <figure class="cita">
+      <Icon name="hache" class="cita__m" />
+      <blockquote>“¡Los niños no son propiedad de nadie!”</blockquote>
+      <figcaption>De nuestro <a href="https://www.instagram.com/huferjuridico/reel/Dgp2uecpkzy/" target="_blank" rel="noopener">video sobre tenencia y visitas</a>, diciembre de&nbsp;2026</figcaption>
+    </figure>
+    <div class="prensa">
+      <h2>Nuestra voz en los medios</h2>
+      <ul>
+        {press.map((p) => (
+          <li><a href={p.href} target="_blank" rel="noopener"><b>{p.media}</b><span>{p.text}</span><time datetime={p.date}>{p.label}</time></a></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

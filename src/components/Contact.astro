@@ -1,0 +1,47 @@
+---
+import Icon from './Icon.astro';
+import { fullAddress, mapsLink, site } from '../data/site';
+import { services } from '../data/content';
+
+const [usuario, dominio] = site.email.split('@');
+---
+<section class="cont" id="contacto">
+  <div class="cont__in">
+    <div>
+      <h2>Cuéntanos tu caso</h2>
+      <p class="cont__num"><a href={`tel:${site.phoneE164}`}>{site.phone}</a></p>
+      <p class="cont__aviso"><strong>Es nuestro único número oficial.</strong> Hay personas ajenas al estudio que podrían usar el nombre de HUFER para estafar. Verifica el número antes de hacer cualquier pago.</p>
+      <dl>
+        <div><dt>Oficina</dt><dd><a href={mapsLink} target="_blank" rel="noopener">{fullAddress}</a></dd></div>
+        <div><dt>Correo</dt><dd><a href={`mailto:${site.email}`}>{usuario}<wbr />@{dominio}</a></dd></div>
+      </dl>
+    </div>
+    <form class="form" id="form" action={`https://wa.me/${site.whatsapp}`} data-wa={site.whatsapp} novalidate>
+      <div class="campo">
+        <label for="nombre">Tu nombre</label>
+        <input id="nombre" name="nombre" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" maxlength="80" required aria-describedby="e-nombre" />
+        <p class="error" id="e-nombre" hidden>Escribe tu nombre para saber cómo llamarte.</p>
+      </div>
+      <div class="campo">
+        <label for="tema">Tema de tu consulta</label>
+        <select id="tema" name="tema">
+          {services.map((s) => <option>{s.name}</option>)}
+          <option>Otro tema</option>
+        </select>
+      </div>
+      <fieldset class="campo">
+        <legend>¿Cómo prefieres la atención?</legend>
+        <div class="opc">
+          <label><input type="radio" name="modo" value="presencial" checked /><span>Presencial</span></label>
+          <label><input type="radio" name="modo" value="virtual" /><span>Virtual</span></label>
+        </div>
+      </fieldset>
+      <div class="campo">
+        <label for="detalle">¿Qué está pasando? <small>(opcional)</small></label>
+        <textarea id="detalle" name="detalle" rows="3" maxlength="600"></textarea>
+      </div>
+      <button class="btn btn--violeta btn--ancho" type="submit"><Icon name="wa" />Continuar en WhatsApp</button>
+      <p class="form__n">Se abrirá WhatsApp con tu mensaje listo para enviar. Esta página no guarda tus datos.</p>
+    </form>
+  </div>
+</section>

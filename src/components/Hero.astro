@@ -1,0 +1,34 @@
+---
+import { Image, Picture } from 'astro:assets';
+import WaButton from './WaButton.astro';
+import foto from '../assets/hero.webp';
+import entrevista from '../assets/entrevista.webp';
+---
+<section class="hero" id="inicio">
+  <Picture
+    src={foto}
+    formats={['avif']}
+    fallbackFormat="webp"
+    widths={[640, 900, 1200, 1440]}
+    sizes="(max-width: 900px) max(100vw, 80vh), 100vw"
+    class="hero__foto"
+    alt="Tania Hufer en la oficina de la firma, sentada frente al letrero de HUFER"
+    loading="eager"
+    fetchpriority="high"
+  />
+  <div class="hero__in">
+    <div class="hero__txt">
+      <h1>Abogados de familia en&nbsp;Lima</h1>
+      <p>Asesoría legal y patrocinio de procesos judiciales, de manera presencial y virtual.</p>
+      <div class="hero__btns">
+        <WaButton>Solicitar consulta</WaButton>
+        <a class="btn btn--linea" href="#servicios">Ver servicios</a>
+      </div>
+    </div>
+    <a class="hero__nota" href="#medios">
+      <Image src={entrevista} alt="Pedro Hufer durante una entrevista de televisión en su oficina" />
+      <span>También nos consultan la televisión y la radio</span>
+    </a>
+  </div>
+  <p class="hero__palabra"><span>Defendemos</span></p>
+</section>

@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "hufer", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "--port", "4387"], "port": 4387 },
+    { "name": "hufer-dist", "runtimeExecutable": "npm", "runtimeArgs": ["run", "preview", "--", "--port", "4388"], "port": 4388 }
+  ]
+}

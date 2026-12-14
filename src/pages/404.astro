@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WaButton from '../components/WaButton.astro';
+---
+<BaseLayout title="Página no encontrada | HUFER" noindex>
+  <section class="error404">
+    <h1>Esta página no existe</h1>
+    <p>Puede que el enlace haya cambiado. Vuelve al inicio o escríbenos y te ayudamos.</p>
+    <div class="hero__btns">
+      <a class="btn btn--blanco" href="/">Ir al inicio</a>
+      <WaButton>Solicitar consulta</WaButton>
+    </div>
+  </section>
+</BaseLayout>

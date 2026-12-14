@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import consulta from '../assets/consulta.webp';
+import { site } from '../data/site';
+---
+<section class="nos" id="nosotros">
+  <div class="nos__in">
+    <h2 class="nos__h">Tu familia, tus derechos y el bienestar de tus hijos.</h2>
+    <div class="nos__cuerpo">
+      <p>Hufer Consultores y Asociados es el estudio jurídico de <strong>Tania Hufer y Pedro Hufer</strong>. Nos dedicamos a los casos que más pesan: los que ocurren dentro de una familia.</p>
+      <p>Te explicamos tu situación sin rodeos, te decimos qué opciones tienes y, si hace falta, llevamos tu caso ante el juez.</p>
+      <div class="nos__pie">
+        <p class="cifra"><b>{site.seguidoresFacebook}</b> personas siguen nuestra orientación legal en Facebook</p>
+        <a class="btn btn--noche" href="#equipo">Conocer al equipo</a>
+      </div>
+    </div>
+    <Image class="nos__foto" src={consulta} widths={[420, 640, 898]} sizes="(max-width: 900px) 90vw, 30vw" alt="Tania Hufer conversa con un cliente en una reunión de asesoría" />
+  </div>
+</section>

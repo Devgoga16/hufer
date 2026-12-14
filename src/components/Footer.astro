@@ -1,0 +1,22 @@
+---
+import { mapsLink, nav, site } from '../data/site';
+---
+<footer class="pie">
+  <div class="pie__in">
+    <img class="pie__logo" src="/logo-completo-blanco.svg" alt={site.name} width="136" height="150" loading="lazy" />
+    <nav aria-label="Secciones">
+      <h2>Secciones</h2>
+      {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+    </nav>
+    <nav aria-label="Redes sociales">
+      <h2>Síguenos</h2>
+      {Object.entries(site.social).map(([red, url]) => <a href={url} target="_blank" rel="noopener">{red}</a>)}
+    </nav>
+    <div>
+      <h2>Contacto</h2>
+      <a href={`tel:${site.phoneE164}`}>{site.phone}</a>
+      <a href={mapsLink} target="_blank" rel="noopener">{site.address}, {site.district}</a>
+    </div>
+  </div>
+  <p class="pie__c">© {new Date().getFullYear()} Hufer Consultores y Asociados. La información de esta página es general y no reemplaza una asesoría legal.</p>
+</footer>

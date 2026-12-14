@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+import WaButton from './WaButton.astro';
+import { services } from '../data/content';
+---
+<section class="serv" id="servicios">
+  <div class="serv__in">
+    <h2>¿En qué podemos ayudarte?</h2>
+    <p class="serv__sub">Elige el tema que más se parece a tu caso.</p>
+    <div class="lista-c">
+      <div class="escena" aria-hidden="true"><Icon name="marca" class="panel__m" /></div>
+      <div class="marcador" aria-hidden="true"></div>
+      <ul class="lista">
+        {services.map((s, i) => (
+          <li class:list={['item', { abierto: i === 0 }]}>
+            <h3><button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`servicio-${i}`}>{s.name}<Icon name="flecha" /></button></h3>
+            <div class="panel" id={`servicio-${i}`}>
+              <div class="panel__rec">
+                <div class="panel__c">
+                  <Icon name="marca" class="panel__m" />
+                  <p class="panel__t">{s.lead}</p>
+                  <p set:html={s.text} />
+                  <WaButton variant="blanco" text={`Hola, HUFER. Quisiera una consulta sobre ${s.wa}.`}>Consultar este tema</WaButton>
+                </div>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

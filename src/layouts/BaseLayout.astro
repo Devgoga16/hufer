@@ -1,0 +1,83 @@
+---
+import '@fontsource-variable/mona-sans/wdth.css';
+import fuente from '@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2?url';
+import '../styles/global.css';
+import Sprite from '../components/Sprite.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WaFloat from '../components/WaFloat.astro';
+import { site } from '../data/site';
+import { services } from '../data/content';
+
+interface Props { title?: string; description?: string; noindex?: boolean }
+
+const {
+  title = `${site.name} | Abogados de familia en Lima`,
+  description = 'Estudio jurídico en Miraflores, Lima. Asesoría legal y patrocinio de procesos judiciales en familia, violencia familiar, divorcios y sucesiones. Atención presencial y virtual.',
+  noindex = false,
+} = Astro.props;
+
+// Solo hay URL canónica e imagen social cuando ya existe dominio (ver astro.config.mjs).
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = Astro.site && new URL('/og.jpg', Astro.site).href;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'LegalService',
+  name: site.name,
+  description,
+  url: canonical,
+  image: ogImage,
+  telephone: site.phoneE164,
+  email: site.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address,
+    addressLocality: site.district,
+    addressRegion: site.city,
+    addressCountry: 'PE',
+  },
+  knowsAbout: services.map((s) => s.name),
+  sameAs: Object.values(site.social),
+};
+---
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {noindex && <meta name="robots" content="noindex" />}
+  {canonical && <link rel="canonical" href={canonical} />}
+  <meta name="theme-color" content="#0e0931" />
+  <meta name="color-scheme" content="light" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href={fuente} as="font" type="font/woff2" crossorigin />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_PE" />
+  <meta property="og:site_name" content={site.name} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  {canonical && <meta property="og:url" content={canonical} />}
+  {ogImage && <meta property="og:image" content={ogImage} />}
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script is:inline>document.documentElement.classList.add('js');</script>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+  <Sprite />
+  <Header />
+  <main id="contenido">
+    <slot />
+  </main>
+  <Footer />
+  <WaFloat />
+  <script>
+    import '../scripts/main';
+  </script>
+</body>
+</html>
