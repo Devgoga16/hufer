@@ -10,10 +10,11 @@ import entrevista from '../assets/entrevista.webp';
     formats={['avif']}
     fallbackFormat="webp"
     widths={[640, 900, 1200, 1440]}
-    sizes="(max-width: 900px) max(100vw, 80vh), 100vw"
+    sizes="(max-width: 900px) max(100vw, 80vh), min(64vw, 920px)"
     class="hero__foto"
     alt="Tania Hufer en la oficina de la firma, sentada frente al letrero de HUFER"
     loading="eager"
+    decoding="sync"
     fetchpriority="high"
   />
   <div class="hero__in">
