@@ -1,21 +1,29 @@
 ---
+import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import { press } from '../data/content';
+const destacada = press.find((p) => p.photo)!;
+const otras = press.filter((p) => p !== destacada);
 ---
 <section class="medios" id="medios">
   <div class="medios__in">
-    <figure class="cita">
-      <Icon name="hache" class="cita__m" />
-      <blockquote>“¡Los niños no son propiedad de nadie!”</blockquote>
-      <figcaption>De nuestro <a href="https://www.instagram.com/huferjuridico/reel/Dgp2uecpkzy/" target="_blank" rel="noopener">video sobre tenencia y visitas</a>, diciembre de&nbsp;2026</figcaption>
-    </figure>
+    <h2>Nuestra voz en los medios</h2>
+    <a class="nota" href={destacada.href} target="_blank" rel="noopener">
+      <Image src={destacada.photo!} alt="Pedro Hufer responde a la prensa en su oficina, frente a cámaras y micrófonos" />
+      <span class="nota__t"><b>{destacada.media}</b><time datetime={destacada.date}>{destacada.label}</time></span>
+      <span class="nota__d">{destacada.text}</span>
+    </a>
     <div class="prensa">
-      <h2>Nuestra voz en los medios</h2>
       <ul>
-        {press.map((p) => (
+        {otras.map((p) => (
           <li><a href={p.href} target="_blank" rel="noopener"><b>{p.media}</b><span>{p.text}</span><time datetime={p.date}>{p.label}</time></a></li>
         ))}
       </ul>
+      <figure class="cita">
+        <Icon name="hache" class="cita__m" />
+        <blockquote>“¡Los niños no son propiedad de nadie!”</blockquote>
+        <figcaption>De nuestro <a href="https://www.instagram.com/huferjuridico/reel/Dgp2uecpkzy/" target="_blank" rel="noopener">video sobre tenencia y visitas</a>, diciembre de&nbsp;2026</figcaption>
+      </figure>
     </div>
   </div>
 </section>

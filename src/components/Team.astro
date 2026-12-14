@@ -7,13 +7,15 @@ import { team } from '../data/content';
   <div class="equipo__in">
     <div class="equipo__txt">
       <h2>Sabrás con quién estás hablando</h2>
-      <p>Tania y Pedro Hufer dan la cara por la firma: en la oficina, en sus videos y ante la prensa.</p>
-      <WaButton variant="noche" text="Hola, HUFER. Quisiera conversar con el equipo sobre mi caso.">Conversar con el equipo</WaButton>
+      <div>
+        <p>Tania y Pedro Hufer dan la cara por la firma: en la oficina, en sus videos y ante la prensa.</p>
+        <WaButton variant="noche" text="Hola, HUFER. Quisiera conversar con el equipo sobre mi caso.">Conversar con el equipo</WaButton>
+      </div>
     </div>
     <ul class="personas">
       {team.map((p) => (
         <li>
-          <Image src={p.photo} widths={[240, 460]} sizes="(max-width: 480px) 120px, 230px" alt={`Retrato de ${p.name}`} />
+          <Image src={p.photo} widths={[320, 460]} sizes="(max-width: 480px) 42vw, 270px" alt={`Retrato de ${p.name}`} />
           <div>
             <h3>{p.name}</h3>
             <p>{p.text}</p>

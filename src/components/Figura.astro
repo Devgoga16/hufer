@@ -1,0 +1,13 @@
+---
+// Figura hecha con los cuadros del logotipo. Los tamaños van en porcentaje del lienzo.
+import type { Cuadro } from '../data/content';
+interface Props { cuadros: Cuadro[]; class?: string }
+const { cuadros, class: clase } = Astro.props;
+const estilo = (c: Cuadro) =>
+  c
+    ? `left:${c[0] / 1.6}%;top:${c[1]}%;width:${c[2] / 1.6}%;height:${c[3]}%`
+    : 'left:50%;top:50%;width:0;height:0;opacity:0';
+---
+<div class:list={['figura', clase]} aria-hidden="true">
+  {cuadros.map((c) => <i class={c ? c[4] : 'l'} style={estilo(c)} />)}
+</div>

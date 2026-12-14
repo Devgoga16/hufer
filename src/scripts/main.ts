@@ -72,16 +72,23 @@ if (marcador && items.length) {
     marcador.style.height = `${boton(activo).offsetHeight}px`;
     marcador.style.transform = `translateY(${activo.offsetTop}px)`;
   };
-  const elegir = (item: HTMLElement | null) =>
+  // Los seis cuadros de la escena toman la forma de la figura del tema elegido.
+  const cuadros = [...document.querySelectorAll<HTMLElement>('.escena .figura i')];
+  const elegir = (item: HTMLElement | null, animar = true) => {
     items.forEach((i) => {
       i.classList.toggle('abierto', i === item);
       boton(i).setAttribute('aria-expanded', String(i === item));
     });
+    item?.querySelectorAll<HTMLElement>('.figura i').forEach((c, n) => {
+      cuadros[n].style.cssText = c.style.cssText + (animar ? '' : ';transition:none');
+      cuadros[n].className = c.className;
+    });
+  };
 
   items.forEach((item) =>
     boton(item).addEventListener('click', (e) => {
       const cerrar = item.classList.contains('abierto') && !escritorio.matches;
-      elegir(cerrar ? null : item);
+      elegir(cerrar ? null : item, e.detail > 0);
       mover(e.detail > 0);
       // En celular, si se cerró un panel de más arriba, el tema elegido vuelve a quedar a la vista.
       if (!escritorio.matches && !cerrar) {
